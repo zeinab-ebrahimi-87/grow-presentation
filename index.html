@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100B18"><meta name="description" content="GROW؛ پلتفرم هوشمند مدیریت اهداف، برنامه‌ریزی، عادت‌ها و بهبود مستمر فردی.">
+  <title>GROW — رشد، اتفاقی نیست</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+:root{
+  --bg:#0b0f19;
+  --panel:#111827;
+  --panel2:#151b2b;
+  --text:#f0f5f0;
+  --muted:#87928b;
+  --accent:#8b5cf6;
+  --accent2:#a78bfa;
+  --accent3:#c4b5fd;
+  --accentDeep:#6d28d9;
+  --line:rgba(167,139,250,.22);
+  --font:'Vazirmatn',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  overflow-x:hidden;
+  line-height:1.8;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 75% 4%,rgba(139,92,246,.13),transparent 30%),
+    radial-gradient(ellipse at 5% 55%,rgba(109,40,217,.10),transparent 34%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+*{scrollbar-color:#6d28d9 #0b0f19}
+
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.cursor-glow{
+  position:fixed;width:360px;height:360px;border-radius:50%;
+  pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(139,92,246,.12),transparent 68%);
+  transform:translate(-50%,-50%);
+}
+
+/* ============ TOPBAR ============ */
+.topbar{
+  height:82px;padding:0 6.5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  position:sticky;top:0;z-index:30;
+  background:rgba(11,15,25,.86);
+  backdrop-filter:blur(18px);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-weight:900;letter-spacing:2px;font-size:19px;direction:ltr;
+}
+.brand img{width:32px;height:32px;object-fit:contain}
+.brand span{color:var(--text)}
+.nav{display:flex;gap:34px;color:#a8b1aa;font-size:12px}
+.nav a{transition:color .25s}
+.nav a:hover{color:var(--accent2)}
+.top-actions{display:flex;align-items:center;gap:18px}
+.menu-toggle{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.menu-toggle i{display:block;width:23px;height:1px;background:var(--accent);margin:6px}
+
+/* ============ LAYOUT ============ */
+.section{position:relative;padding:130px 10%;max-width:1600px;margin:auto}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:calc(100vh - 82px);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;
+  padding-top:70px;padding-bottom:110px;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:.2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);
+  background-size:74px 74px;
+  mask-image:radial-gradient(ellipse at 65% 45%,black,transparent 68%);
+}
+.hero-copy{position:relative;z-index:2}
+.eyebrow,.section-kicker{
+  font-size:11px;color:var(--accent2);letter-spacing:1px;
+  display:flex;align-items:center;gap:10px;
+}
+.live-dot,.context-pulse{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent2);
+  box-shadow:0 0 13px var(--accent);
+}
+h1{
+  font-size:clamp(62px,8vw,118px);line-height:1.25;
+  letter-spacing:-5px;margin:27px 0 22px;font-weight:800;
+}
+h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 50px rgba(139,92,246,.25)}
+.hero-lead{font-size:16px;color:#a5afa8;max-width:470px;line-height:2.2}
+.hero-buttons{display:flex;gap:12px;margin-top:35px;flex-wrap:wrap}
+.button{
+  display:inline-flex;align-items:center;gap:25px;
+  padding:13px 20px;font-size:12px;border-radius:4px;
+  transition:background .3s,color .3s,border-color .3s,transform .3s,box-shadow .3s;
+}
+.button.ghost{border:1px solid rgba(167,139,250,.3);color:#d9d1e9}
+.button.ghost:hover{
+  background:rgba(139,92,246,.12);
+  border-color:var(--accent);
+  color:var(--accent3);
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(139,92,246,.2);
+}
+.hero-meta{
+  display:flex;align-items:center;gap:13px;margin-top:70px;
+  color:#66736b;font-size:9px;letter-spacing:.7px;
+}
+.meta-line{height:1px;width:45px;background:rgba(167,139,250,.35)}
+
+/* HERO ART */
+.hero-art{
+  height:570px;position:relative;display:grid;place-items:center;isolation:isolate;
+}
+.hero-art:before{
+  content:"";position:absolute;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(139,92,246,.18),transparent 68%);
+  filter:blur(8px);
+}
+.orbit{
+  position:absolute;border:1px solid rgba(167,139,250,.25);border-radius:50%;
+  transform:rotate(-25deg);
+  will-change:transform;
+}
+.orbit-a{width:450px;height:280px;animation:orbitA 22s linear infinite}
+.orbit-b{width:390px;height:390px;border-style:dashed;opacity:.55;animation:spin 34s linear infinite}
+.orbit-c{width:520px;height:520px;border-color:rgba(167,139,250,.12);animation:spinReverse 70s linear infinite}
+.axis{
+  position:absolute;height:1px;width:560px;
+  background:linear-gradient(90deg,transparent,#a78bfa44,transparent);
+  transform:rotate(45deg);
+}
+.axis-two{transform:rotate(-45deg)}
+.core{
+  width:185px;height:185px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 25%,#2a1f48,#0b0f19 65%);
+  border:1px solid rgba(196,181,253,.48);
+  box-shadow:0 0 70px #8b5cf620,inset 0 0 35px #8b5cf610;
+}
+.core:before,.core:after{
+  content:"";position:absolute;inset:-14px;
+  border:1px solid #a78bfa33;border-radius:50%;
+  animation:pulse 3s ease-in-out infinite;
+}
+.core:after{inset:-28px;opacity:.45;animation-delay:1.2s}
+.core-inner{
+  width:105px;height:105px;border:1px solid #a78bfa44;border-radius:50%;
+  display:grid;place-items:center;background:#151b2b;
+}
+.core-inner img{width:58px;height:58px;object-fit:contain}
+.core-label{
+  position:absolute;bottom:-45px;font-size:11px;letter-spacing:4px;
+  color:var(--accent2);direction:ltr;
+}
+.orb{position:absolute;width:8px;height:8px;border-radius:50%;background:#a78bfa;box-shadow:0 0 20px #8b5cf6}
+.orb-1{top:22%;right:22%}
+.orb-2{bottom:20%;left:17%;width:5px;height:5px}
+.orb-3{top:68%;right:12%;width:4px;height:4px}
+.orb-4{top:15%;left:25%;width:3px;height:3px}
+.art-tag{position:absolute;font-size:9px;letter-spacing:1px;color:#8a7e9d;direction:ltr}
+.tag-top{top:65px;left:8%}
+.tag-bottom{bottom:48px;right:5%}
+.tag-bottom b{
+  display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:#a78bfa;box-shadow:0 0 13px #8b5cf6;margin-left:7px;
+}
+.scroll-hint{
+  position:absolute;bottom:32px;right:10%;font-size:10px;color:#8a7e9d;
+  display:flex;align-items:center;gap:12px;
+}
+.scroll-hint span{width:35px;height:1px;background:var(--accent)}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes orbitA{to{transform:rotate(335deg)}}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.35}}
+
+/* ============ HEADINGS ============ */
+.story{border-top:1px solid rgba(255,255,255,.05)}
+.story-heading,.section-head,.ai-intro,.ecosystem-head,.tech-heading,.roadmap-head{
+  display:flex;justify-content:space-between;align-items:end;gap:50px;margin:34px 0 70px;
+}
+.story-heading h2,.section-head h2,.ai-intro h2,.ecosystem-head h2,.tech-heading h2,.showcase-head h2,.roadmap-head h2{
+  font-size:clamp(35px,5vw,65px);line-height:1.55;letter-spacing:-2px;margin:0;font-weight:700;
+}
+.story-heading h2 span,.section-head h2 span,.ai-intro h2 span,.ecosystem-head h2 span,.tech-heading h2 span,.showcase-head h2 span,.roadmap-head h2 span{
+  color:var(--accent);
+}
+.story-heading p,.section-head p,.ai-intro p,.ecosystem-head p,.tech-heading p,.roadmap-head p{
+  max-width:330px;color:#8b978e;font-size:13px;line-height:2.3;margin-bottom:8px;
+}
+
+/* ============ PROBLEM FIELD ============ */
+.problem-field{
+  height:330px;border:1px solid rgba(255,255,255,.07);
+  background:radial-gradient(ellipse at center,#21183a 0%,#0b0f19 60%);
+  position:relative;overflow:hidden;display:grid;place-items:center;
+}
+.problem-field:before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(90deg,transparent 49.9%,#8b5cf112 50%,transparent 50.1%),
+    linear-gradient(transparent 49.9%,#8b5cf112 50%,transparent 50.1%);
+  background-size:60px 60px;opacity:.5;
+}
+.problem-center{z-index:1;display:flex;align-items:center;gap:9px;font-size:12px;color:#9c8fae}
+.problem-center b{font-size:23px;color:#e5ddf7}
+.problem-center .green{color:var(--accent3)}
+.problem-line{position:absolute;display:flex;align-items:center;gap:12px;color:#7a6d8c;font-size:10px}
+.problem-line i{width:90px;height:1px;background:linear-gradient(90deg,#a78bfa,transparent)}
+.problem-line strong{font-size:18px;color:#ddd0ff}
+.line-a{top:18%;right:13%}
+.line-b{top:28%;left:10%}
+.line-c{bottom:24%;right:16%}
+.line-d{bottom:16%;left:14%}
+.problem-note{position:absolute;bottom:18px;left:22px;font-size:9px;color:#7a6d8c}
+
+/* ============ PAIN POINTS ============ */
+.pain-points{margin-top:42px;border-top:1px solid rgba(255,255,255,.1)}
+.pain{
+  display:grid;grid-template-columns:70px 1fr 30px;align-items:center;
+  padding:20px 10px;border-bottom:1px solid rgba(255,255,255,.1);transition:.3s;
+}
+.pain:hover{padding-right:23px;color:var(--accent2)}
+.pain small{color:#7a6d8c;font-size:10px}
+.pain span{font-size:17px}
+.pain b{color:#8a7e9d;font-weight:400}
+
+/* ============ FEATURES ============ */
+.features{background:linear-gradient(180deg,transparent,#111827 20%,#111827 80%,transparent)}
+.feature-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
+.feature-list{border-top:1px solid rgba(255,255,255,.1)}
+.feature-item{
+  display:grid;grid-template-columns:45px 1fr 25px;gap:12px;
+  padding:23px 4px;border-bottom:1px solid rgba(255,255,255,.08);
+  cursor:pointer;transition:.3s;
+}
+.feature-item:hover,.feature-item.active{padding-right:15px}
+.feature-item.active h3{color:var(--accent2)}
+.feature-num{font-size:10px;color:#7a6d8c;padding-top:5px}
+.feature-item h3{font-size:16px;margin:0 0 4px;font-weight:600}
+.feature-item p{font-size:11px;color:#8a7e9d;margin:0;line-height:2}
+.feature-arrow{color:#8a7e9d}
+
+.feature-visual{
+  border:1px solid rgba(255,255,255,.09);
+  background:#111827;padding:17px;
+  box-shadow:0 35px 100px rgba(0,0,0,.33);
+}
+.visual-top{display:flex;justify-content:space-between;color:#9d90b0;font-size:10px;padding:0 4px 15px}
+.window-dots{direction:ltr;display:flex;gap:5px}
+.window-dots i{width:5px;height:5px;background:#51456d;border-radius:50%}
+.mini-dashboard{
+  display:grid;grid-template-columns:115px 1fr;min-height:345px;
+  background:#151b2b;border:1px solid rgba(255,255,255,.04);direction:ltr;
+}
+.mini-dashboard aside{
+  border-right:1px solid rgba(255,255,255,.05);padding:15px 10px;
+  display:flex;flex-direction:column;gap:15px;color:#8a7e9d;font-size:9px;text-align:left;
+}
+.mini-logo{font-size:13px;color:#e8ddf7;letter-spacing:1px;font-weight:800;margin-bottom:10px}
+.mini-logo span{color:var(--accent2)}
+.mini-active{color:var(--accent2);background:#8b5cf610;padding:5px}
+.mini-main{padding:20px 18px;direction:rtl}
+.mini-greeting{display:flex;align-items:center;justify-content:space-between}
+.mini-greeting small,.mini-stats small{font-size:8px;color:#9d90b0}
+.mini-greeting h4{font-size:15px;margin:3px 0}
+.mini-avatar{
+  width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  background:#2b2042;color:#c4b5fd;font-size:11px;
+}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.mini-stats>div{border:1px solid rgba(255,255,255,.06);padding:10px}
+.mini-stats b{display:block;font-size:24px;color:var(--accent2);direction:ltr;text-align:right}
+.mini-stats i{font-style:normal;font-size:8px;color:#9d90b0}
+.mini-chart{border:1px solid rgba(255,255,255,.06);padding:12px}
+.chart-head{display:flex;justify-content:space-between;font-size:9px}
+.chart-head small{color:#9d90b0}
+.bars{
+  height:95px;display:flex;align-items:end;justify-content:space-around;gap:10px;
+  padding:12px 5px 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.bars i{width:8%;height:var(--h);background:linear-gradient(180deg,#c4b5fd,#6d28d9);border-radius:2px 2px 0 0;opacity:.85}
+.chart-days{display:flex;justify-content:space-around;font-size:8px;color:#9d90b0;margin-top:4px}
+.mini-bottom{display:flex;justify-content:space-between;color:#a99cbb;font-size:8px;margin-top:15px}
+.mini-bottom span:first-child b{
+  display:inline-block;width:5px;height:5px;border-radius:50%;background:#a78bfa;margin-left:5px;
+}
+.mini-bottom span:last-child{color:var(--accent2);direction:ltr}
+.visual-caption{display:flex;justify-content:space-between;margin-top:15px;font-size:9px;color:#8a7e9d}
+
+/* ============ AI SECTION ============ */
+.ai-section{border-top:1px solid rgba(255,255,255,.05)}
+.ai-stage{display:grid;grid-template-columns:.72fr 1.28fr;gap:22px;align-items:stretch}
+.ai-context,.chat-window{
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(145deg,#151b2b,#0b100e);
+  padding:22px;
+}
+.context-head{display:flex;align-items:center;gap:10px;color:#e0d5ee;font-size:12px;margin-bottom:24px}
+.context-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.context-icon{
+  width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid rgba(139,92,246,.2);color:var(--accent2);border-radius:7px;
+}
+.context-row div{display:flex;flex-direction:column;flex:1}
+.context-row b{font-size:11px;font-weight:500}
+.context-row small{font-size:9px;color:#8a7e9d}
+.context-check{color:var(--accent2);font-size:11px}
+.context-foot{font-size:9px;color:#7a6d8c;margin-top:18px}
+.chat-window{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:390px}
+.chat-top{display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ai-mark{
+  width:32px;height:32px;border:1px solid rgba(139,92,246,.35);
+  color:var(--accent2);border-radius:50%;display:grid;place-items:center;font-size:19px;
+}
+.chat-top div:nth-child(2){display:flex;flex-direction:column}
+.chat-top b{font-size:11px}
+.chat-top small{font-size:9px;color:#8a7e9d}
+.chat-top small i{
+  display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);margin-left:5px;
+}
+.chat-menu{margin-right:auto;color:#a78bfa;letter-spacing:1px;font-size:10px;direction:ltr}
+.chat-body{padding:22px 24px;flex:1;display:flex;flex-direction:column;gap:16px}
+.chat-date{text-align:center;color:#7a6d8c;font-size:9px}
+.bubble{max-width:82%;font-size:11px;line-height:2.2;padding:12px 15px}
+.user-bubble{
+  align-self:flex-start;background:#1e1832;
+  border:1px solid rgba(255,255,255,.05);border-radius:3px 12px 12px 12px;
+}
+.assistant-bubble{
+  align-self:flex-end;background:#211a3a;
+  border:1px solid rgba(139,92,246,.2);border-radius:12px 3px 12px 12px;color:#d9d1ea;
+}
+.thinking{display:none;align-items:center;gap:5px;color:#9d90b0;font-size:9px;align-self:flex-end}
+.thinking.show{display:flex}
+.thinking i{width:4px;height:4px;background:var(--accent2);border-radius:50%;animation:blink .7s infinite alternate}
+.thinking i:nth-child(2){animation-delay:.2s}
+.thinking i:nth-child(3){animation-delay:.4s}
+.thinking span{margin-right:7px}
+@keyframes blink{to{opacity:.2;transform:translateY(-3px)}}
+.chat-compose{
+  margin:0 20px 10px;border:1px solid rgba(255,255,255,.1);
+  padding:8px 12px;display:flex;justify-content:space-between;
+  color:#8a7e9d;font-size:10px;
+}
+.chat-compose button{
+  width:25px;height:25px;border:0;background:var(--accent);
+  color:#fff;border-radius:3px;cursor:pointer;transition:background .25s,transform .25s;
+}
+.chat-compose button:hover{background:var(--accent2);transform:translateY(-1px)}
+.demo-disclaimer{text-align:center;color:#6d617f;font-size:8px;padding:0 0 12px}
+
+/* ============ ECOSYSTEM ============ */
+.ecosystem{
+  background:radial-gradient(ellipse at 50% 50%,#151b2b,transparent 65%);
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.eco-layout{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:6%}
+.eco-map{
+  height:550px;position:relative;max-width:640px;margin:auto;width:100%;
+  background:radial-gradient(circle at center,#241a3daa,transparent 60%);
+}
+.eco-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco-line{
+  fill:none;stroke:#a78bfa;stroke-width:2;
+  stroke-linecap:round;
+  stroke-dasharray:0.1 12;
+  animation:dashMove 1.6s linear infinite;
+}
+.line-team{stroke:#c4b5fd}
+.line-business{stroke:#8b5cf6}
+@keyframes dashMove{
+  to{stroke-dashoffset:-12}
+}
+.line-node{fill:#c4b5fd;filter:drop-shadow(0 0 7px #8b5cf6);animation:pulseGlow 2.2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.eco-core{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:145px;height:145px;border:1px solid rgba(139,92,246,.35);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;background:#141028;
+  box-shadow:0 0 55px #8b5cf622;
+}
+.eco-core img{width:45px;height:45px;object-fit:contain}
+.eco-core b{font-size:14px;letter-spacing:3px;direction:ltr;color:#e8ddf7}
+.eco-core small{font-size:7px;letter-spacing:1px;color:#9d90b0;direction:ltr}
+.eco-core-ring{
+  position:absolute;inset:-12px;border:1px dashed rgba(139,92,246,.3);
+  border-radius:50%;animation:spin 24s linear infinite;
+}
+.eco-node{
+  position:absolute;width:150px;min-height:105px;
+  background:#141028;border:1px solid rgba(255,255,255,.12);
+  color:var(--text);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+  cursor:pointer;transition:.35s;z-index:2;
+}
+.eco-node:hover,.eco-node.selected{
+  border-color:rgba(167,139,250,.6);
+  background:#1a1433;
+  box-shadow:0 0 35px #8b5cf620;
+  transform:translateY(-4px);
+}
+.eco-node.selected{outline:1px solid rgba(139,92,246,.2)}
+.node-icon{font-size:20px;color:var(--accent2)}
+.eco-node b{font-size:11px;letter-spacing:1.5px;direction:ltr}
+.eco-node small{font-size:9px;color:#a99cbb}
+.eco-node i{font-style:normal;font-size:8px;color:var(--accent2);margin-top:5px}
+.node-personal{top:2%;left:5%}
+.node-team{top:2%;right:5%}
+.node-business{bottom:0;left:50%;transform:translateX(-50%)}
+.node-business:hover,.node-business.selected{transform:translate(-50%,-4px)}
+
+.eco-detail{border-right:1px solid rgba(255,255,255,.08);padding:10px 30px 10px 0}
+.eco-detail-top{display:flex;justify-content:space-between;align-items:center;color:#8a7e9d;font-size:9px;direction:ltr}
+.status-pill{direction:rtl;padding:4px 9px;border-radius:2px;font-size:9px}
+.status-pill.current{background:#8b5cf616;color:var(--accent2)}
+.status-pill.planned{background:rgba(255,255,255,.04);color:#b1a5c4}
+.eco-detail h3{font-size:33px;direction:ltr;text-align:right;margin:24px 0 10px;letter-spacing:-1px}
+.eco-detail p{font-size:12px;color:#9d90b0;line-height:2.3}
+.eco-rule{height:1px;background:rgba(255,255,255,.08);margin:25px 0}
+.cap-label{font-size:10px;color:var(--accent2)}
+.eco-detail ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:15px}
+.eco-detail li{font-size:10px;color:#b1a5c4}
+.eco-detail li:before{content:'↙';color:var(--accent2);margin-left:8px}
+.eco-hint{margin-top:25px;color:#7a6d8c;font-size:9px}
+
+/* ============ TECHNOLOGY ============ */
+.technology{border-top:1px solid rgba(255,255,255,.05)}
+.tech-architecture{
+  height:560px;position:relative;max-width:900px;margin:30px auto 0;
+  display:grid;place-items:center;
+}
+.arch-core{
+  width:140px;height:140px;border-radius:50%;
+  border:1px solid rgba(167,139,250,.4);
+  background:radial-gradient(circle,#2a1f48,#0b0f19 70%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  box-shadow:0 0 70px #8b5cf622;z-index:2;
+}
+.arch-core span{font-size:22px;font-weight:800;letter-spacing:3px;direction:ltr;color:#e8ddf7}
+.arch-core small{font-size:8px;letter-spacing:2px;color:var(--accent3);direction:ltr}
+.arch-ring{
+  position:absolute;border:1px solid rgba(139,92,246,.1);
+  border-radius:50%;width:330px;height:330px;
+  animation:spin 55s linear infinite;
+}
+.ring-2{width:510px;height:510px;border-style:dashed;opacity:.45;animation:spinReverse 75s linear infinite}
+
+/* چیدمان دقیق روی یک مدار بیضی دور GROW */
+.tech-chip{
+  position:absolute;
+  top:50%;left:50%;
+  min-width:120px;padding:9px 13px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#151b2bed;
+  display:flex;flex-direction:column;align-items:center;
+  z-index:3;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  transform:
+    translate(-50%,-50%)
+    rotate(var(--a))
+    translateX(var(--r))
+    rotate(calc(-1 * var(--a)));
+}
+.tech-chip:hover{
+  border-color:#a78bfa;
+  box-shadow:0 10px 30px #8b5cf622;
+}
+.tech-chip b{font-size:13px;direction:ltr;color:#e9ddff}
+.tech-chip small{font-size:8px;color:#9d90b0;white-space:nowrap}
+
+.tech-chip.chip-php    {--a:-90deg; --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-laravel{--a:-45deg; --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-livewire{--a:0deg;  --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-mysql  {--a:45deg;  --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-filament{--a:90deg; --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-chart  {--a:135deg; --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-ai     {--a:180deg; --r: 230px; --rx: 230px; --ry: 190px}
+.tech-chip.chip-alpine {--a:225deg; --r: 230px; --rx: 230px; --ry: 190px}
+
+/* چرخش کل مدار دور هسته با استفاده از والد چرخان */
+.tech-orbit{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  animation:techSpin 38s linear infinite;
+  transform-origin:50% 50%;
+}
+.tech-orbit .tech-chip{
+  animation:counterSpin 38s linear infinite;
+}
+@keyframes techSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes counterSpin{
+  from{transform:
+    translate(-50%,-50%)
+    rotate(var(--a))
+    translateX(var(--rx))
+    scaleY(calc(var(--ry) / var(--rx)))
+    rotate(calc(-1 * var(--a)))
+    rotate(0deg)}
+  to{transform:
+    translate(-50%,-50%)
+    rotate(var(--a))
+    translateX(var(--rx))
+    scaleY(calc(var(--ry) / var(--rx)))
+    rotate(calc(-1 * var(--a)))
+    rotate(-360deg)}
+}
+
+/* روی موبایل چرخش را ساده‌تر می‌کنیم */
+@media(max-width:760px){
+  .tech-architecture{height:520px}
+  .tech-orbit{animation:techSpin 60s linear infinite}
+  .tech-orbit .tech-chip{animation:counterSpin 60s linear infinite}
+  .tech-chip{min-width:96px;padding:7px 9px;--rx:150px;--ry:130px}
+  .tech-chip b{font-size:11px}
+  .tech-chip small{font-size:7px}
+}
+
+.tech-foot{
+  display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;
+  color:#8a7e9d;font-size:9px;border-top:1px solid rgba(255,255,255,.07);padding-top:25px;
+}
+.tech-foot b{color:#c1b4d6;font-size:10px;direction:ltr}
+.tech-foot i{width:3px;height:3px;background:var(--accent);border-radius:50%}
+
+/* ============ SHOWCASE ============ */
+.showcase{border-top:1px solid rgba(255,255,255,.05)}
+.showcase-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 55px}
+.showcase-head p{font-size:12px;color:#9d90b0}
+.gallery{display:grid;grid-template-columns:1fr 190px;gap:18px;direction:ltr}
+.gallery-main{
+  height:470px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);background:#101512;
+}
+.gallery-main:after{
+  content:"";position:absolute;inset:45% 0 0;
+  background:linear-gradient(transparent,#050806e8);pointer-events:none;
+}
+.gallery-main img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  background:#0b0f19;transition:opacity .25s;
+}
+.gallery-overlay{
+  position:absolute;z-index:2;bottom:22px;left:25px;right:25px;
+  display:flex;align-items:center;gap:20px;direction:rtl;
+}
+.gallery-overlay span{font-size:9px;color:#b1a5c4}
+.gallery-overlay b{font-size:19px;margin-left:auto;color:#e8ddf7}
+.gallery-arrow{
+  position:absolute;z-index:3;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(11,15,25,.7);color:white;cursor:pointer;font-size:17px;
+  transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.gallery-arrow:hover{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  transform:translateY(-50%) scale(1.08);
+}
+.gallery-arrow.prev{left:15px}
+.gallery-arrow.next{right:15px}
+.gallery-rail{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)}
+.gallery-tab{
+  flex:1;display:flex;align-items:center;gap:12px;text-align:right;
+  background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);
+  color:#9d90b0;cursor:pointer;font-size:10px;padding:7px 10px;transition:.2s;
+}
+.gallery-tab small{color:#6d617f;font-size:9px}
+.gallery-tab.active,.gallery-tab:hover{color:var(--accent2);background:#8b5cf609}
+.gallery-note{font-size:9px;color:#7a6d8c;margin-top:15px}
+.gallery-note code{direction:ltr;color:var(--accent3)}
+
+/* ============ ROADMAP ============ */
+.roadmap{border-top:1px solid rgba(255,255,255,.05)}
+.roadmap-track{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;position:relative;margin-top:80px}
+.road-line{position:absolute;top:17px;right:0;left:0;height:1px;background:rgba(255,255,255,.1)}
+.road-line span{
+  display:block;width:34%;height:1px;
+  background:var(--accent);box-shadow:0 0 12px var(--accent);
+}
+.road-step{position:relative;padding-top:55px}
+.road-marker{
+  position:absolute;top:0;right:0;width:35px;height:35px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);
+  background:#0b0f19;color:#9d90b0;font-size:10px;
+}
+.road-step.done .road-marker{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  box-shadow:0 0 20px #8b5cf633;
+}
+.road-step small{font-size:9px;color:#8a7e9d}
+.road-step h3{font-size:22px;direction:ltr;text-align:right;margin:10px 0}
+.road-step p{font-size:11px;color:#9d90b0;line-height:2.2;max-width:300px;min-height:75px}
+.road-step>b{
+  display:inline-block;font-size:9px;color:var(--accent2);
+  border:1px solid rgba(139,92,246,.25);padding:4px 9px;font-weight:400;
+}
+.road-step.future>b{color:#a99cbb;border-color:rgba(255,255,255,.12)}
+
+/* ============ CLOSING ============ */
+.closing{
+  min-height:600px;display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;border-top:1px solid rgba(255,255,255,.05);
+}
+.closing-glow{
+  position:absolute;width:600px;height:600px;left:5%;top:0;
+  background:radial-gradient(circle,#8b5cf622,transparent 65%);pointer-events:none;
+}
+.closing h2{font-size:clamp(65px,10vw,130px);line-height:1.25;letter-spacing:-5px;margin:35px 0 75px}
+.closing h2 span{color:var(--accent)}
+.closing-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding-top:25px;
+  display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:35px;align-items:start;
+}
+.closing-mark{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:9px;direction:ltr}
+.closing-mark img{width:38px;height:38px;object-fit:contain;grid-row:span 2}
+.closing-mark b{font-size:18px;letter-spacing:2px}
+.closing-mark small{font-size:7px;letter-spacing:1px;color:#8a7e9d}
+.closing-bottom>p{font-size:10px;color:#9d90b0;max-width:290px;margin:0}
+.closing-links{display:flex;flex-direction:column;gap:8px;font-size:10px;color:#c3b9d6}
+.closing-links a{
+  position:relative;
+  padding:4px 0;
+  border-radius:4px;
+  transition:color .25s,transform .25s,background .25s,padding .25s;
+}
+.closing-links a:after{content:' ↗';color:var(--accent2)}
+.closing-links a:hover{
+  color:var(--accent3);
+  background:rgba(139,92,246,.1);
+  padding-right:10px;
+  transform:translateX(-4px);
+}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid rgba(255,255,255,.07);padding:22px 10%;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  color:#7a6d8c;font-size:9px;
+}
+footer b{color:#b1a5c4}
+footer a{color:var(--accent2);transition:color .25s,transform .25s}
+footer a:hover{color:var(--accent3)}
+
+/* ============ REVEAL ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(34px);
+  transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1050px){
+  .section{padding-left:7%;padding-right:7%}
+  .topbar{padding:0 5%}
+  .nav{gap:18px}
+  .hero-art{transform:scale(.88)}
+  .eco-layout{gap:2%}
+  .eco-map{transform:scale(.9)}
+  .gallery-main{height:400px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:68px}
+  .topbar{height:68px;padding:0 5%}
+  .brand{font-size:16px}
+  .brand img{width:27px;height:27px}
+  .menu-toggle{display:block}
+  .nav{
+    display:none;position:absolute;top:68px;right:0;left:0;
+    background:#111827;border-bottom:1px solid rgba(255,255,255,.1);
+    padding:18px 7%;flex-direction:column;gap:14px;
+  }
+  .nav.open{display:flex}
+  .nav a{font-size:13px}
+  .section{padding:85px 6%}
+  .hero{
+    min-height:auto;display:flex;flex-direction:column;align-items:stretch;
+    padding-top:75px;padding-bottom:90px;gap:0;
+  }
+  .hero-copy{order:1}
+  .hero-art{order:2;height:340px;margin-top:20px;transform:none}
+  .hero-art:before{width:260px;height:260px}
+  .orbit-a{width:290px;height:190px}
+  .orbit-b{width:260px;height:260px}
+  .orbit-c{width:320px;height:320px}
+  .axis{width:340px}
+  .core{width:125px;height:125px}
+  .core-inner{width:75px;height:75px}
+  .core-inner img{width:42px;height:42px}
+  .art-tag{font-size:7px}
+  .tag-top{top:25px;left:0}
+  .tag-bottom{bottom:14px;right:0}
+  h1{font-size:68px;letter-spacing:-3px;margin:20px 0}
+  .hero-lead{font-size:13px;max-width:100%}
+  .hero-meta{margin-top:38px;font-size:7px;gap:8px}
+  .scroll-hint{right:6%;bottom:22px}
+  .story-heading,.section-head,.ai-intro,.ecosystem-head,.tech-heading,.roadmap-head{
+    display:block;margin:25px 0 40px;
+  }
+  .story-heading h2,.section-head h2,.ai-intro h2,.ecosystem-head h2,.tech-heading h2,.showcase-head h2,.roadmap-head h2{
+    font-size:39px;letter-spacing:-1.5px;
+  }
+  .story-heading p,.section-head p,.ai-intro p,.ecosystem-head p,.tech-heading p,.roadmap-head p{
+    font-size:11px;margin-top:18px;
+  }
+  .problem-field{height:250px}
+  .problem-line i{width:40px}
+  .problem-line{font-size:8px}
+  .problem-center{font-size:9px;gap:5px}
+  .problem-center b{font-size:17px}
+  .problem-note{font-size:7px}
+  .pain{grid-template-columns:40px 1fr 20px;padding:16px 4px}
+  .pain span{font-size:13px}
+  .feature-layout{grid-template-columns:1fr;gap:35px}
+  .feature-item{grid-template-columns:35px 1fr 20px;padding:17px 0}
+  .feature-item h3{font-size:14px}
+  .feature-item p{font-size:10px}
+  .feature-visual{padding:10px}
+  .mini-dashboard{grid-template-columns:85px 1fr;min-height:290px}
+  .mini-dashboard aside{font-size:8px;padding:10px 6px;gap:12px}
+  .mini-main{padding:13px 10px}
+  .mini-stats{margin:13px 0}
+  .mini-chart{padding:8px}
+  .bars{height:75px}
+  .ai-stage{grid-template-columns:1fr;gap:14px}
+  .ai-context{padding:17px}
+  .context-row{padding:9px 0}
+  .chat-window{min-height:360px}
+  .chat-body{padding:17px 14px}
+  .bubble{max-width:94%;font-size:10px}
+  .eco-layout{grid-template-columns:1fr;gap:20px}
+  .eco-map{height:390px;transform:none;max-width:420px}
+  .eco-node{width:112px;min-height:82px}
+  .eco-node b{font-size:9px}
+  .eco-node small{font-size:8px}
+  .eco-node i{font-size:7px}
+  .eco-core{width:110px;height:110px}
+  .eco-core img{width:34px;height:34px}
+  .eco-core b{font-size:11px}
+  .eco-detail{border-right:0;border-top:1px solid rgba(255,255,255,.08);padding:25px 0 0}
+  .eco-detail h3{font-size:27px}
+  .eco-detail p{font-size:11px}
+  .eco-detail ul{gap:8px}
+  .eco-detail li{font-size:9px}
+  .arch-core{width:110px;height:110px}
+  .arch-core span{font-size:17px}
+  .arch-ring{width:250px;height:250px}
+  .ring-2{width:365px;height:365px}
+  .tech-foot{gap:8px;font-size:8px}
+  .tech-foot b{font-size:9px}
+  .showcase-head{display:block;margin:25px 0 30px}
+  .gallery{grid-template-columns:1fr;gap:10px}
+  .gallery-main{height:270px}
+  .gallery-overlay{left:14px;right:14px;bottom:13px;gap:10px}
+  .gallery-overlay b{font-size:14px}
+  .gallery-rail{display:grid;grid-template-columns:repeat(4,1fr)}
+  .gallery-tab{justify-content:center;flex-direction:column;gap:1px;padding:7px 2px;font-size:8px}
+  .gallery-tab small{font-size:7px}
+  .gallery-note{font-size:8px}
+  .roadmap-track{grid-template-columns:1fr;gap:30px;margin-top:40px;padding-right:25px}
+  .road-line{top:0;bottom:0;right:16px;left:auto;width:1px;height:auto}
+  .road-line span{width:1px;height:34%}
+  .road-step{padding:0 35px 0 0}
+  .road-marker{right:-25px;top:0}
+  .road-step h3{font-size:19px}
+  .road-step p{min-height:0}
+  .closing{min-height:500px}
+  .closing h2{font-size:72px;margin:25px 0 50px;letter-spacing:-3px}
+  .closing-bottom{grid-template-columns:1fr 1fr;gap:25px}
+  .closing-bottom>p{grid-column:1/-1;grid-row:2}
+  .closing-links{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:9px}
+  footer{padding:20px 6%;font-size:8px}
+  footer span:nth-child(2){order:3;width:100%}
+}
+@media(max-width:390px){
+  h1{font-size:58px}
+  .hero-buttons .button{gap:12px;padding:11px 13px}
+  .hero-art{height:300px}
+  .eco-map{height:340px}
+  .eco-node{width:100px}
+  .eco-core{width:98px;height:98px}
+  .gallery-main{height:230px}
+  .closing h2{font-size:62px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .orbit,.orbit-b,.orbit-c,.arch-ring,.tech-orbit,.tech-chip,.eco-line,.eco-core-ring{animation:none !important}
+  .cursor-glow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="صفحه آغازین GROW">
+    <img src="assets/logo.png" alt="نشان GROW">
+    <span>GROW</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#story">چرا GROW</a>
+    <a href="#features">قابلیت‌ها</a>
+    <a href="#ecosystem">اکوسیستم</a>
+    <a href="#technology">فناوری</a>
+    <a href="#showcase">نمای محصول</a>
+  </nav>
+  <div class="top-actions">
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-copy">
+    <div class="eyebrow reveal"><span class="live-dot"></span> یک سیستم برای رشد آگاهانه</div>
+    <h1 class="reveal">رشد،<br><em>اتفاقی نیست.</em></h1>
+    <p class="hero-lead reveal">راهی هوشمندانه‌تر برای مدیریت اهداف، شناخت عملکرد و حرکت مستمر به سمت پیشرفت.</p>
+    <div class="hero-buttons reveal">
+      <a class="button ghost" href="#ecosystem">آشنایی با اکوسیستم <span>↗</span></a>
+    </div>
+    <div class="hero-meta reveal">
+      <span>GOAL · REVIEW · OPTIMIZE · WIN</span>
+      <span class="meta-line"></span>
+      <span>رشد با آگاهی آغاز می‌شود</span>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="تصویر انتزاعی هویت GROW">
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="orbit orbit-c"></div>
+    <div class="axis axis-one"></div>
+    <div class="axis axis-two"></div>
+    <div class="core">
+      <div class="core-inner"><img src="assets/logo.png" alt="لوگوی GROW"></div>
+      <span class="core-label">GROW</span>
+    </div>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="art-tag tag-top">01 / PERSONAL GROWTH</div>
+    <div class="art-tag tag-bottom">SYSTEM ONLINE <b></b></div>
+  </div>
+  <div class="scroll-hint"><span></span> برای کشف ادامه دهید</div>
+</section>
+
+<section class="story section" id="story">
+  <div class="section-kicker reveal">01 — مسئله</div>
+  <div class="story-heading">
+    <h2 class="reveal">برای پیشرفت،<br><span>فقط انگیزه کافی نیست.</span></h2>
+    <p class="reveal">میان تصمیمی که می‌گیریم و نتیجه‌ای که می‌سازیم، فاصله‌ای وجود دارد. GROW برای مدیریت همین فاصله طراحی شده است.</p>
+  </div>
+  <div class="problem-field">
+    <div class="problem-line line-a"><span>هدف</span><i></i><strong>؟</strong></div>
+    <div class="problem-line line-b"><span>برنامه</span><i></i><strong>…</strong></div>
+    <div class="problem-line line-c"><span>تداوم</span><i></i><strong>×</strong></div>
+    <div class="problem-line line-d"><span>بازبینی</span><i></i><strong>—</strong></div>
+    <div class="problem-center"><span>فاصله‌ی میان</span><b>خواستن</b><span>و</span><b class="green">ساختن</b></div>
+    <div class="problem-note">وقتی مسیر دیده نمی‌شود، پیشرفت هم قابل سنجش نیست.</div>
+  </div>
+  <div class="pain-points">
+    <div class="pain reveal"><small>۰۱</small><span>اهداف بدون برنامه‌ریزی مشخص</span><b>↗</b></div>
+    <div class="pain reveal"><small>۰۲</small><span>ناپیوستگی در فعالیت‌های روزانه</span><b>↗</b></div>
+    <div class="pain reveal"><small>۰۳</small><span>دشواری در پیگیری عادت‌ها</span><b>↗</b></div>
+    <div class="pain reveal"><small>۰۴</small><span>نبود دید دقیق نسبت به عملکرد</span><b>↗</b></div>
+    <div class="pain reveal"><small>۰۵</small><span>شناخت دیرهنگام نقاط ضعف</span><b>↗</b></div>
+  </div>
+</section>
+
+<section class="features section" id="features">
+  <div class="section-kicker reveal">02 — راهکار</div>
+  <div class="section-head">
+    <h2 class="reveal">از تصمیم تا پیشرفت<br><span>قابل اندازه‌گیری.</span></h2>
+    <p class="reveal">ابزارهای موردنیاز برای ساختن یک چرخه‌ی منسجم؛ از هدف‌گذاری تا ارزیابی و اصلاح مسیر.</p>
+  </div>
+  <div class="feature-layout">
+    <div class="feature-list">
+      <article class="feature-item active reveal" data-feature="goals">
+        <span class="feature-num">۰۱</span>
+        <div><h3>مدیریت اهداف</h3><p>تعریف هدف، ثبت میزان پیشرفت و تبدیل مقصدهای بزرگ به مسیرهای روشن.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+      <article class="feature-item reveal" data-feature="tasks">
+        <span class="feature-num">۰۲</span>
+        <div><h3>برنامه‌ریزی و وظایف</h3><p>سامان‌دهی کارهای روزانه، هفتگی و ماهانه در یک فضای یکپارچه.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+      <article class="feature-item reveal" data-feature="habits">
+        <span class="feature-num">۰۳</span>
+        <div><h3>ساخت عادت‌ها</h3><p>پیگیری استمرار و تبدیل رفتارهای کوچک به بخشی از سبک زندگی.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+      <article class="feature-item reveal" data-feature="analytics">
+        <span class="feature-num">۰۴</span>
+        <div><h3>تحلیل عملکرد</h3><p>مرور وضعیت، مشاهده‌ی روندها و شناخت بهتر کیفیت پیشرفت.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+      <article class="feature-item reveal" data-feature="notes">
+        <span class="feature-num">۰۵</span>
+        <div><h3>یادداشت و بازبینی</h3><p>ثبت فکرها، مرورهای دوره‌ای و نگهداری بینش‌های شخصی.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+      <article class="feature-item reveal" data-feature="assistant">
+        <span class="feature-num">۰۶</span>
+        <div><h3>دستیار هوشمند</h3><p>گفتگو با دستیار و دریافت پاسخ‌هایی متناسب با زمینه‌ی فعالیت کاربر.</p></div>
+        <span class="feature-arrow">↙</span>
+      </article>
+    </div>
+    <div class="feature-visual reveal">
+      <div class="visual-top">
+        <span>نمایی از ساختار GROW</span>
+        <span class="window-dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="mini-dashboard">
+        <aside>
+          <div class="mini-logo">G<span>R</span>OW</div>
+          <b class="mini-active">نمای کلی</b>
+          <span>اهداف</span>
+          <span>برنامه‌ریزی</span>
+          <span>عادت‌ها</span>
+          <span>دستیار هوشمند</span>
+        </aside>
+        <div class="mini-main">
+          <div class="mini-greeting">
+            <div><small>داشبورد شخصی</small><h4 id="previewTitle">مسیرت را ادامه بده.</h4></div>
+            <div class="mini-avatar">ز</div>
+          </div>
+          <div class="mini-stats">
+            <div><small>اهداف فعال</small><b id="statGoals">۰۴</b><i>در حال پیگیری</i></div>
+            <div><small>وظایف امروز</small><b id="statTasks">۰۸</b><i>برنامه‌ی روزانه</i></div>
+          </div>
+          <div class="mini-chart">
+            <div class="chart-head"><b id="chartTitle">روند پیشرفت</b><small>۷ روز اخیر</small></div>
+            <div class="bars">
+              <i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:44%"></i>
+              <i style="--h:72%"></i><i style="--h:61%"></i><i style="--h:88%"></i><i style="--h:78%"></i>
+            </div>
+            <div class="chart-days"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div>
+          </div>
+          <div class="mini-bottom">
+            <span><b></b> امروز را با یک قدم کوچک شروع کن</span>
+            <span>GROW AI ↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="visual-caption">
+        <span>یک نگاه یکپارچه به مسیر پیشرفت</span>
+        <span>۰۶ قابلیت اصلی</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-section section" id="ai">
+  <div class="section-kicker reveal">03 — هوشمندی</div>
+  <div class="ai-intro">
+    <h2 class="reveal">فقط یک دستیار نیست؛<br><span>یک نگاه دوم.</span></h2>
+    <p class="reveal">دستیار GROW مبتنی بر Llama 3 با دریافت زمینه‌ای از اطلاعات مرتبط کاربر، می‌تواند به‌جای پاسخ‌های عمومی، تحلیلی نزدیک‌تر به مسیر واقعی او ارائه کند.</p>
+  </div>
+  <div class="ai-stage">
+    <div class="ai-context">
+      <div class="context-head"><span class="context-pulse"></span> زمینه‌ی تحلیل</div>
+      <div class="context-row"><span class="context-icon">◎</span><div><b>اهداف</b><small>پیشرفت و اولویت‌ها</small></div><span class="context-check">✓</span></div>
+      <div class="context-row"><span class="context-icon">▤</span><div><b>وظایف</b><small>فعالیت‌های ثبت‌شده</small></div><span class="context-check">✓</span></div>
+      <div class="context-row"><span class="context-icon">◷</span><div><b>عادت‌ها</b><small>الگوی استمرار</small></div><span class="context-check">✓</span></div>
+      <div class="context-row"><span class="context-icon">⌁</span><div><b>مرورها و گفتگوها</b><small>یادداشت‌ها و تاریخچه</small></div><span class="context-check">✓</span></div>
+      <div class="context-foot">اطلاعات نمونه برای نمایش مفهوم</div>
+    </div>
+    <div class="chat-window">
+      <div class="chat-top">
+        <div class="ai-mark">✳</div>
+        <div><b>دستیار GROW</b><small><i></i> نمونه‌ی تعاملی گفتگو</small></div>
+        <span class="chat-menu">Llama 3</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-date">امروز · مرور عملکرد</div>
+        <div class="bubble user-bubble">با توجه به عملکرد این هفته، روی چه چیزی تمرکز کنم؟</div>
+        <div class="thinking" id="thinking"><i></i><i></i><i></i><span>در حال بررسی زمینه‌ی فعالیت…</span></div>
+        <div class="bubble assistant-bubble" id="assistantReply">با توجه به داده‌های نمونه، استمرار در برنامه‌ریزی نقطه‌ی قوت توست؛ اما بهتر است برای هدف اصلی‌ات زمان مشخص‌تری کنار بگذاری. پیشنهاد می‌کنم این هفته یک وظیفه‌ی مهم را در ابتدای روز انجام بدهی و در پایان هفته نتیجه را مرور کنی.</div>
+      </div>
+      <div class="chat-compose">
+        <span>پرسش دیگری بنویسید…</span>
+        <button id="chatSend" aria-label="نمایش دوباره پاسخ">↑</button>
+      </div>
+      <div class="demo-disclaimer">این گفتگو شبیه‌سازی نمایشی است و به سرویس هوش مصنوعی متصل نیست.</div>
+    </div>
+  </div>
+</section>
+
+<section class="ecosystem section" id="ecosystem">
+  <div class="section-kicker reveal">04 — چشم‌انداز</div>
+  <div class="ecosystem-head">
+    <h2 class="reveal">یک چشم‌انداز،<br><span>سه مسیر برای رشد.</span></h2>
+    <p class="reveal">GROW با یک محصول فردی آغاز شده؛ چشم‌انداز آن، گسترش همین منطق رشد به سطح تیم و سازمان است.</p>
+  </div>
+  <div class="eco-layout">
+    <div class="eco-map reveal" id="ecoMap">
+      <svg viewBox="0 0 640 560" role="img" aria-label="ارتباط هسته GROW با سه محصول Personal، Team و Business">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path class="eco-line line-personal" d="M320 280 Q180 220 145 112"/>
+        <path class="eco-line line-team" d="M320 280 Q480 215 500 112"/>
+        <path class="eco-line line-business" d="M320 280 Q320 410 320 475"/>
+        <circle class="line-node" cx="145" cy="112" r="5"/>
+        <circle class="line-node" cx="500" cy="112" r="5"/>
+        <circle class="line-node" cx="320" cy="475" r="5"/>
+      </svg>
+      <button class="eco-node node-personal selected" data-product="personal">
+        <span class="node-icon">◉</span><b>PERSONAL</b><small>رشد فردی</small><i>محصول فعلی</i>
+      </button>
+      <button class="eco-node node-team" data-product="team">
+        <span class="node-icon">⌘</span><b>TEAM</b><small>رشد گروهی</small><i>برنامه‌ی آینده</i>
+      </button>
+      <button class="eco-node node-business" data-product="business">
+        <span class="node-icon">▥</span><b>BUSINESS</b><small>رشد سازمانی</small><i>چشم‌انداز بلندمدت</i>
+      </button>
+      <div class="eco-core">
+        <div class="eco-core-ring"></div>
+        <img src="assets/logo.png" alt="">
+        <b>GROW</b>
+        <small>ONE GROWTH SYSTEM</small>
+      </div>
+    </div>
+    <div class="eco-detail reveal">
+      <div class="eco-detail-top">
+        <span id="ecoIndex">01 / PRODUCT</span>
+        <span class="status-pill current" id="ecoStatus">محصول توسعه‌یافته</span>
+      </div>
+      <h3 id="ecoTitle">GROW Personal</h3>
+      <p id="ecoDesc">پلتفرمی برای مدیریت اهداف فردی، توسعه عادت‌ها، پیگیری فعالیت‌ها و بهبود عملکرد شخصی با کمک هوش مصنوعی.</p>
+      <div class="eco-rule"></div>
+      <small class="cap-label">قابلیت‌ها</small>
+      <ul id="ecoCapabilities">
+        <li>مدیریت اهداف شخصی</li>
+        <li>برنامه‌ریزی روزانه</li>
+        <li>پیگیری عادت‌ها</li>
+        <li>تحلیل عملکرد</li>
+        <li>دستیار هوشمند شخصی</li>
+      </ul>
+      <div class="eco-hint">برای مشاهده‌ی مسیرهای دیگر، یکی از گره‌ها را انتخاب کنید.</div>
+    </div>
+  </div>
+</section>
+
+<section class="technology section" id="technology">
+  <div class="section-kicker reveal">05 — مهندسی</div>
+  <div class="tech-heading">
+    <h2 class="reveal">ساخته‌شده با فناوری،<br><span>طراحی‌شده برای رشد.</span></h2>
+    <p class="reveal">ترکیبی از ابزارهای پایدار و شناخته‌شده برای ساخت محصولی توسعه‌پذیر و قابل نگهداری.</p>
+  </div>
+  <div class="tech-architecture reveal">
+    <div class="arch-core"><span>GROW</span><small>APPLICATION</small></div>
+    <div class="arch-ring ring-1"></div>
+    <div class="arch-ring ring-2"></div>
+    <div class="tech-orbit">
+      <div class="tech-chip chip-php"><b>PHP</b><small>زبان سمت سرور</small></div>
+      <div class="tech-chip chip-laravel"><b>Laravel</b><small>چارچوب اصلی</small></div>
+      <div class="tech-chip chip-livewire"><b>Livewire</b><small>رابط واکنشی</small></div>
+      <div class="tech-chip chip-mysql"><b>MySQL</b><small>پایگاه داده</small></div>
+      <div class="tech-chip chip-filament"><b>Filament</b><small>پنل مدیریت</small></div>
+      <div class="tech-chip chip-chart"><b>Chart.js</b><small>نمودارها</small></div>
+      <div class="tech-chip chip-ai"><b>Pollinations</b><small>سرویس پاسخ‌گویی هوشمند</small></div>
+      <div class="tech-chip chip-alpine"><b>Alpine.js</b><small>تعاملات رابط</small></div>
+    </div>
+  </div>
+  <div class="tech-foot">
+    <span>ساختار نرم‌افزار</span>
+    <b>Laravel MVC</b>
+    <i></i>
+    <b>Monolithic Architecture</b>
+    <i></i>
+    <span>PHP 8.3+ · Laravel 13</span>
+  </div>
+</section>
+
+<section class="showcase section" id="showcase">
+  <div class="section-kicker reveal">06 — تجربه‌ی محصول</div>
+  <div class="showcase-head">
+    <div>
+      <h2 class="reveal">GROW را<br><span>از نزدیک ببینید.</span></h2>
+      <p class="reveal">بخشی از محیط واقعی محصول؛ ساخته‌شده برای مدیریت روزمره‌ی مسیر رشد.</p>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <div class="gallery-main">
+      <img id="galleryImage" src="assets/screenshots/dashboard.png" alt="نمای داشبورد GROW" loading="lazy">
+      <div class="gallery-overlay">
+        <span id="galleryCounter">۰۱ / ۰۸</span>
+        <b id="galleryTitle">داشبورد</b>
+        <span>نمای واقعی نرم‌افزار</span>
+      </div>
+      <button class="gallery-arrow prev" id="galleryPrev" aria-label="تصویر قبلی">→</button>
+      <button class="gallery-arrow next" id="galleryNext" aria-label="تصویر بعدی">←</button>
+    </div>
+    <div class="gallery-rail" id="galleryRail">
+      <button class="gallery-tab active" data-index="0"><small>۰۱</small>داشبورد</button>
+      <button class="gallery-tab" data-index="1"><small>۰۲</small>مدیریت اهداف</button>
+      <button class="gallery-tab" data-index="2"><small>۰۳</small>برنامه‌ریزی</button>
+      <button class="gallery-tab" data-index="3"><small>۰۴</small>عادت‌ها</button>
+      <button class="gallery-tab" data-index="4"><small>۰۵</small>چک‌لیست‌ها</button>
+      <button class="gallery-tab" data-index="5"><small>۰۶</small>دستیار هوشمند</button>
+      <button class="gallery-tab" data-index="6"><small>۰۷</small>مرور عملکرد</button>
+      <button class="gallery-tab" data-index="7"><small>۰۸</small>نمای موبایل</button>
+    </div>
+  </div>
+  <p class="gallery-note">تصاویر از نسخه‌ی فعلی پروژه انتخاب شده‌اند. برای تغییر یا افزودن تصویر، فایل‌ها را در پوشه‌ی <code>assets/screenshots</code> جایگزین کنید.</p>
+</section>
+
+<section class="roadmap section" id="roadmap">
+  <div class="section-kicker reveal">07 — مسیر پیش‌رو</div>
+  <div class="roadmap-head">
+    <h2 class="reveal">این فقط آغاز<br><span>مسیر است.</span></h2>
+    <p class="reveal">از تجربه‌ی شخصی تا هماهنگی تیم‌ها و تصمیم‌سازی سازمانی؛ مسیر توسعه‌ی GROW مرحله‌به‌مرحله تعریف شده است.</p>
+  </div>
+  <div class="roadmap-track">
+    <div class="road-line"><span></span></div>
+    <article class="road-step done reveal">
+      <div class="road-marker">✓</div>
+      <small>مرحله‌ی اول · توسعه‌یافته</small>
+      <h3>GROW Personal</h3>
+      <p>مدیریت رشد فردی، اهداف، عادت‌ها و عملکرد با همراهی دستیار هوشمند.</p>
+      <b>نسخه‌ی فعلی محصول</b>
+    </article>
+    <article class="road-step future reveal">
+      <div class="road-marker">۰۲</div>
+      <small>مرحله‌ی دوم · برنامه‌ی توسعه</small>
+      <h3>GROW Team</h3>
+      <p>همکاری تیمی، هدف‌های مشترک، تقسیم مسئولیت و پایش پیشرفت پروژه‌ها.</p>
+      <b>در چشم‌انداز توسعه</b>
+    </article>
+    <article class="road-step future reveal">
+      <div class="road-marker">۰۳</div>
+      <small>مرحله‌ی سوم · چشم‌انداز بلندمدت</small>
+      <h3>GROW Business</h3>
+      <p>تحلیل عملکرد سازمانی، پایش شاخص‌ها و پشتیبانی هوشمند از تصمیم‌گیری.</p>
+      <b>در چشم‌انداز بلندمدت</b>
+    </article>
+  </div>
+</section>
+
+<section class="closing section">
+  <div class="closing-glow"></div>
+  <div class="section-kicker reveal">08 — آغاز حرکت</div>
+  <h2 class="reveal">فکر کن.<br><span>بساز. رشد کن.</span></h2>
+  <div class="closing-bottom reveal">
+    <div class="closing-mark">
+      <img src="assets/logo.png" alt="نشان GROW">
+      <b>GROW</b>
+      <small>THINK. BUILD. GROW.</small>
+    </div>
+    <p>GROW؛ پلتفرمی برای تبدیل تصمیم‌های روزمره به پیشرفتی آگاهانه، پیوسته و قابل اندازه‌گیری.</p>
+    <div class="closing-links">
+      <a id="githubLink" href="https://github.com/zeinab-ebrahimi-87/grow" target="_blank" rel="noopener">مشاهده کد در GitHub ↗</a>
+      <a id="telegramLink" href="https://t.me/ebr-root" target="_blank" rel="noopener">ارتباط با توسعه‌دهنده ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© ۲۰۲۶ · تمامی حقوق برای زینب ابراهیمی محفوظ است.</span>
+  <span>طراحی و توسعه: <b>زینب ابراهیمی</b> <a href="https://t.me/ebr-root" target="_blank" rel="noopener">@ebr-root</a></span>
+  <a href="#home">بازگشت به بالا ↑</a>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = id => document.getElementById(id);
+
+  // ===== MENU =====
+  const menu = byId('menuToggle'), nav = byId('nav');
+  menu?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }));
+
+  // ===== FEATURES PREVIEW =====
+  const featureData = {
+    goals:    {title:'هدف‌هایت را به مسیر تبدیل کن.',  goals:'۰۴', tasks:'۰۸', chart:'پیشرفت اهداف'},
+    tasks:    {title:'امروز را هدفمند پیش ببر.',        goals:'۰۴', tasks:'۰۸', chart:'برنامه‌ی فعالیت‌ها'},
+    habits:   {title:'تداوم، با قدم‌های کوچک.',        goals:'۰۳', tasks:'۰۶', chart:'روند عادت‌ها'},
+    analytics:{title:'پیشرفت را قابل مشاهده کن.',      goals:'۰۴', tasks:'۰۸', chart:'روند عملکرد'},
+    notes:    {title:'فکرهایت را ثبت و مرور کن.',       goals:'۰۴', tasks:'۰۵', chart:'مرورهای دوره‌ای'},
+    assistant:{title:'با شناخت بیشتر، بهتر تصمیم بگیر.', goals:'۰۴', tasks:'۰۸', chart:'تحلیل شخصی'}
+  };
+  document.querySelectorAll('.feature-item').forEach(item => item.addEventListener('click', () => {
+    document.querySelectorAll('.feature-item').forEach(x => x.classList.remove('active'));
+    item.classList.add('active');
+    const d = featureData[item.dataset.feature];
+    byId('previewTitle').textContent = d.title;
+    byId('statGoals').textContent = d.goals;
+    byId('statTasks').textContent = d.tasks;
+    byId('chartTitle').textContent = d.chart;
+  }));
+
+  // ===== ECOSYSTEM =====
+  const products = {
+    personal: {
+      index:'01 / PRODUCT', status:'محصول توسعه‌یافته', type:'current',
+      title:'GROW Personal',
+      desc:'پلتفرمی برای مدیریت اهداف فردی، توسعه عادت‌ها، پیگیری فعالیت‌ها و بهبود عملکرد شخصی با کمک هوش مصنوعی.',
+      caps:['مدیریت اهداف شخصی','برنامه‌ریزی روزانه','پیگیری عادت‌ها','تحلیل عملکرد','دستیار هوشمند شخصی']
+    },
+    team: {
+      index:'02 / IN DEVELOPMENT VISION', status:'برنامه‌ی توسعه آینده', type:'planned',
+      title:'GROW Team',
+      desc:'گسترش GROW برای محیط‌های گروهی و تیم‌های کاری با تمرکز بر همکاری، مدیریت وظایف مشترک و ارزیابی عملکرد تیمی.',
+      caps:['ایجاد تیم و مدیریت اعضا','تعریف اهداف مشترک','تقسیم وظایف و مسئولیت‌ها','پایش پیشرفت پروژه‌ها','تحلیل عملکرد اعضا و تیم','دستیار هوشمند گروهی']
+    },
+    business: {
+      index:'03 / LONG-TERM VISION', status:'چشم‌انداز بلندمدت', type:'planned',
+      title:'GROW Business',
+      desc:'توسعه GROW برای کسب‌وکارها و سازمان‌ها با هدف پایش، تحلیل و بهینه‌سازی عملکرد سازمانی.',
+      caps:['مدیریت اهداف سازمانی و OKR','تعریف و پایش KPI','تحلیل عملکرد واحدها','تحلیل داده‌های سازمانی','شناسایی گلوگاه‌های عملکرد','پیشنهاد هوشمند برای تصمیم‌گیری']
+    }
+  };
+  document.querySelectorAll('.eco-node').forEach(node => node.addEventListener('click', () => {
+    document.querySelectorAll('.eco-node').forEach(n => n.classList.remove('selected'));
+    node.classList.add('selected');
+    const p = products[node.dataset.product];
+    byId('ecoIndex').textContent = p.index;
+    byId('ecoStatus').textContent = p.status;
+    byId('ecoStatus').className = 'status-pill ' + p.type;
+    byId('ecoTitle').textContent = p.title;
+    byId('ecoDesc').textContent = p.desc;
+    byId('ecoCapabilities').innerHTML = p.caps.map(c => `<li>${c}</li>`).join('');
+  }));
+
+  // ===== GALLERY =====
+  const gallery = [
+    ['داشبورد','dashboard.png'],
+    ['مدیریت اهداف','goals.png'],
+    ['برنامه‌ریزی','plans.png'],
+    ['عادت‌ها','habits.png'],
+    ['چک‌لیست‌ها','checklists.png'],
+    ['دستیار هوشمند','ai-assistant.png'],
+    ['مرور عملکرد','review.png'],
+    ['نمای موبایل','responsive1.png']
+  ];
+  let current = 0;
+  function showGallery(i) {
+    current = (i + gallery.length) % gallery.length;
+    const item = gallery[current];
+    const img = byId('galleryImage');
+    img.style.opacity = '0';
+    const next = new Image();
+    next.onload = () => {
+      img.src = next.src;
+      img.alt = 'نمای ' + item[0] + ' در نرم‌افزار GROW';
+      img.style.opacity = '1';
+    };
+    next.onerror = () => { img.style.opacity = '1'; };
+    next.src = 'assets/screenshots/' + item[1];
+    byId('galleryTitle').textContent = item[0];
+    byId('galleryCounter').textContent = `۰${current + 1} / ۰۸`;
+    document.querySelectorAll('.gallery-tab').forEach((t, j) => t.classList.toggle('active', j === current));
+  }
+  let galleryTimer = null;
+  function startGalleryLoop() {
+    if (reduced) return;
+    clearInterval(galleryTimer);
+    galleryTimer = setInterval(() => showGallery(current + 1), 5200);
+  }
+  byId('galleryPrev')?.addEventListener('click', () => { showGallery(current - 1); startGalleryLoop(); });
+  byId('galleryNext')?.addEventListener('click', () => { showGallery(current + 1); startGalleryLoop(); });
+  document.querySelectorAll('.gallery-tab').forEach(t => t.addEventListener('click', () => {
+    showGallery(Number(t.dataset.index));
+    startGalleryLoop();
+  }));
+  startGalleryLoop();
+
+  // ===== CHAT =====
+  const reply = byId('assistantReply'), thinking = byId('thinking');
+  byId('chatSend')?.addEventListener('click', () => {
+    reply.style.display = 'none';
+    thinking.classList.add('show');
+    setTimeout(() => {
+      thinking.classList.remove('show');
+      reply.style.display = 'block';
+      reply.animate(
+        [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'translateY(0)'}],
+        {duration:420, easing:'ease-out'}
+      );
+    }, 1100);
+  });
+
+  // ===== REVEAL ON SCROLL =====
+  const revealItems = document.querySelectorAll('.reveal');
+  if (reduced) {
+    revealItems.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const inView = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight - 80 && r.bottom > 0;
+    };
+    revealItems.forEach(el => { if (inView(el)) el.classList.add('is-visible'); });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.06, rootMargin: '0px 0px -80px 0px'});
+      revealItems.forEach(el => {
+        if (!el.classList.contains('is-visible')) observer.observe(el);
+      });
+    } else {
+      revealItems.forEach(el => el.classList.add('is-visible'));
+    }
+  }
+
+  // ===== CURSOR GLOW =====
+  const glow = document.querySelector('.cursor-glow');
+  if (glow && matchMedia('(pointer:fine)').matches && !reduced) {
+    window.addEventListener('pointermove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    }, {passive:true});
+  }
+
+  // ===== HERO PARALLAX =====
+  const heroArt = document.querySelector('.hero-art');
+  if (heroArt && !reduced) {
+    window.addEventListener('scroll', () => {
+      const y = Math.min(window.scrollY * .035, 28);
+      heroArt.style.translate = `0 ${-y}px`;
+    }, {passive:true});
+  }
+})();
+</script>
+</body></html>
