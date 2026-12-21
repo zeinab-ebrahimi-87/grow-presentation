@@ -962,98 +962,47 @@ footer a:hover{color:var(--accent3)}
   .cursor-glow{display:none}
 }
 
-  /* ============ MOBILE STABILITY PATCH ============ */
+  /* ============ MOBILE FIX (ساده و مطمئن) ============ */
 @media (max-width: 900px) {
-  /* 1. قفل اسکرول عمودی بدون پرش */
   html, body {
-    overflow-x: clip;           /* clip بهتر از hidden روی موبایل */
-    overflow-y: auto;
+    overflow-x: hidden;        /* فقط horizontal */
+    overflow-y: auto;          /* vertical آزاد */
+    height: auto;              /* مهم: ارتفاع خودکار */
+    min-height: 100%;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
   }
 
-  /* 2. حذف backdrop-filter که در موبایل پرش می‌سازد */
+  /* هدر بدون backdrop-filter تا پرش نده */
   .topbar {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: rgba(11,15,25,.96);
   }
 
-  /* 3. جلوگیری از بیرون‌زدن آرت‌ها */
+  /* جلوگیری از بیرون‌زدن آرت‌ها */
   .hero,
-  .hero-art,
-  .section {
+  .hero-art {
     overflow: hidden;
   }
 
-  /* 4. غیرفعال کردن پارالاکس و ترنسلیت روی موبایل */
+  /* پارالاکس خاموش */
   .hero-art {
     translate: none !important;
-    transform: none !important;
   }
 
-  /* 5. ثابت کردن انیمیشن‌ها روی لایه‌ی GPU تا پرش نکنند */
-  .orbit,
-  .orbit-a,
-  .orbit-b,
-  .orbit-c,
-  .tech-orbit,
-  .tech-chip,
-  .arch-ring,
-  .eco-core-ring,
-  .eco-line,
-  .line-node {
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-
-  /* 6. کاهش انیمیشن‌های سنگین روی موبایل */
+  /* مدار بزرگ خاموش تا سبک‌تر شود */
   .orbit-c {
-    animation: none; /* بزرگ‌ترین مدار روی موبایل خاموش */
-  }
-  .tech-orbit,
-  .tech-orbit .tech-chip {
-    animation-duration: 90s; /* کندتر = کم‌مصرف‌تر و روان‌تر */
+    animation: none;
   }
 
-  /* 7. حذف cursor-glow روی موبایل (کاملاً بی‌فایده) */
-  .cursor-glow {
+  /* cursor-glow و noise روی موبایل حذف */
+  .cursor-glow,
+  .noise {
     display: none !important;
   }
-
-  /* 8. حذف noise که روی برخی موبایل‌ها ری‌پینت می‌سازد */
-  .noise {
-    display: none;
-  }
 }
 
-/* روی دستگاه‌های لمسی (نه فقط عرض کم) */
-@media (hover: none) and (pointer: coarse) {
-  .cursor-glow { display: none !important; }
-  .topbar {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-/* اگر کاربر reduced-motion خواسته */
-@media (prefers-reduced-motion: reduce) {
-.orbit,
-.orbit-a,
-.orbit-b,
-.orbit-c,
-.tech-orbit,
-.tech-chip,
-.arch-ring,
-.eco-core-ring,
-.eco-line,
-.line-node,
-.core:before,
-.core:after {
-  animation: none !important;
-}
-}
+  
   
 </style>
 </head>
@@ -1598,19 +1547,12 @@ footer a:hover{color:var(--accent3)}
     }, {passive:true});
   }
 
-   // ===== HERO PARALLAX (فقط دسکتاپ با ماوس) =====
+     // ===== HERO PARALLAX =====
   const heroArt = document.querySelector('.hero-art');
-  const finePointer = matchMedia('(pointer:fine)').matches;
-  if (heroArt && !reduced && finePointer && window.innerWidth > 1024) {
-    let ticking = false;
+  if (heroArt && !reduced && window.innerWidth > 900) {
     window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(window.scrollY * .035, 28);
-        heroArt.style.translate = `0 ${-y}px`;
-        ticking = false;
-      });
+      const y = Math.min(window.scrollY * .035, 28);
+      heroArt.style.translate = `0 ${-y}px`;
     }, {passive:true});
   }
 })();
